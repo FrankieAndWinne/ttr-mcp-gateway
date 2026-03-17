@@ -1,0 +1,17 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/dev
+  ai:
+    openai:
+      base-url: http://localhost:11434/v1
+      chat:
+        options:
+          model: llama3
+
+logging:
+  level:
+    com.company.mcpgateway: DEBUG
+    org.springframework.ai: DEBUG

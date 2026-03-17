@@ -1,0 +1,41 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:mcpgateway}
+    username: ${DB_USERNAME:mcpgateway}
+    password: ${DB_PASSWORD:mcpgateway}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OIDC_ISSUER_URI}
+          audiences: ${OIDC_AUDIENCE}
+  ai:
+    openai:
+      api-key: ${LLM_API_KEY}
+      base-url: ${LLM_BASE_URL}
+      chat:
+        options:
+          model: ${LLM_MODEL:gpt-4o}
+    mcp:
+      client:
+        enabled: true
+        type: SYNC
+        request-timeout: 30s
+
+mcpgateway:
+  session:
+    idle-timeout-minutes: 30
+    max-memory-messages: 20
+  health-check:
+    interval-seconds: 60
+  jwt:
+    groups-claim: ${OIDC_GROUPS_CLAIM:groups}
